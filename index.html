@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoAlarm - 프리미엄 데스크톱 알람</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 애니메이션용 배경 원형들 -->
+  <div class="bg-bg">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+
+  <!-- 메인 애플리케이션 컨테이너 -->
+  <div class="app-container">
+    
+    <!-- 좌측 패널 (시계 및 상태) -->
+    <div class="clock-panel">
+      <div class="header">
+        <h1 id="app-title">NeoAlarm</h1>
+        <button id="noti-permission-btn" class="noti-permission-btn">
+          🔔 알림 권한 허용
+        </button>
+      </div>
+
+      <div class="display-section">
+        <!-- 아날로그 시계 -->
+        <div class="analog-clock" id="analog-clock">
+          <div class="marker marker-12"></div>
+          <div class="marker marker-3"></div>
+          <div class="marker marker-6"></div>
+          <div class="marker marker-9"></div>
+          <div class="hour-hand" id="hour-hand"></div>
+          <div class="minute-hand" id="minute-hand"></div>
+          <div class="second-hand" id="second-hand"></div>
+        </div>
+
+        <!-- 디지털 시계 -->
+        <div class="digital-clock" id="digital-clock">00:00:00</div>
+        <div class="date-display" id="date-display">2026년 05월 29일 금요일</div>
+      </div>
+
+      <!-- 다음 알람 요약 -->
+      <div class="next-alarm-info" id="next-alarm-info">
+        예약된 다음 알람이 없습니다.
+      </div>
+    </div>
+
+    <!-- 우측 패널 (알람 추가 및 리스트) -->
+    <div class="control-panel">
+      
+      <!-- 알람 추가 폼 -->
+      <div class="add-alarm-box">
+        <h2>⏰ 새 알람 예약</h2>
+        
+        <!-- 시간 설정 폼 -->
+        <div class="time-inputs">
+          <div class="time-input-group">
+            <span>시 (Hour)</span>
+            <input type="number" id="input-hour" min="0" max="23" placeholder="08" value="08">
+          </div>
+          <div class="time-separator">:</div>
+          <div class="time-input-group">
+            <span>분 (Minute)</span>
+            <input type="number" id="input-minute" min="0" max="59" placeholder="00" value="00">
+          </div>
+          <div class="time-separator">:</div>
+          <div class="time-input-group">
+            <span>초 (Second)</span>
+            <input type="number" id="input-second" min="0" max="59" placeholder="00" value="00">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <!-- 알람 메모/라벨 -->
+          <div class="form-group" style="flex: 1.5;">
+            <label for="input-label">알람 이름</label>
+            <input type="text" id="input-label" placeholder="예: 아침 기상, 약 먹기" maxlength="20">
+          </div>
+
+          <!-- 알람 사운드 선택 -->
+          <div class="form-group">
+            <label for="input-sound">벨소리</label>
+            <select id="input-sound">
+              <option value="digital" selected>디지털 비프</option>
+              <option value="bell">클래식 벨</option>
+              <option value="chime">부드러운 차임</option>
+              <option value="siren">경보 사이렌</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 요일 선택 폼 -->
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label>반복 요일 (선택 안 할 시 1회성)</label>
+        </div>
+        <div class="weekdays-picker">
+          <button type="button" class="weekday-btn" data-day="1">월</button>
+          <button type="button" class="weekday-btn" data-day="2">화</button>
+          <button type="button" class="weekday-btn" data-day="3">수</button>
+          <button type="button" class="weekday-btn" data-day="4">목</button>
+          <button type="button" class="weekday-btn" data-day="5">금</button>
+          <button type="button" class="weekday-btn" data-day="6">토</button>
+          <button type="button" class="weekday-btn" data-day="0">일</button>
+        </div>
+
+        <!-- 등록 버튼 -->
+        <button id="add-alarm-btn" class="add-btn">알람 등록하기</button>
+      </div>
+
+      <!-- 알람 목록 -->
+      <div class="alarms-list-container">
+        <div class="alarms-list" id="alarms-list">
+          <!-- JS로 바인딩됨 -->
+          <div class="no-alarms">등록된 알람이 없습니다.</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- 알람 울림 전체화면 오버레이 -->
+  <div class="alarm-overlay" id="alarm-overlay">
+    <div class="alarm-modal">
+      <div class="modal-icon">🔔</div>
+      <div class="modal-time" id="modal-alarm-time">00:00:00</div>
+      <div class="modal-label" id="modal-alarm-label">기상 시간입니다!</div>
+      <div class="modal-actions">
+        <button class="modal-btn btn-snooze" id="alarm-snooze-btn">스누즈 (5분 연장)</button>
+        <button class="modal-btn btn-dismiss" id="alarm-dismiss-btn">알람 해제</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 스크립트 연결 -->
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

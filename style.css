@@ -1,0 +1,772 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg-color: #080710;
+  --panel-bg: rgba(255, 255, 255, 0.05);
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --primary-glow: #00f2fe;
+  --secondary-glow: #4facfe;
+  --accent-pink: #ff0844;
+  --accent-orange: #ffb199;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --glass-blur: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* 움직이는 배경 그라데이션 원형들 */
+.bg-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.45;
+  animation: float 25s infinite alternate ease-in-out;
+}
+
+.circle-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--primary-glow) 0%, #4facfe 100%);
+  top: -10%;
+  left: -10%;
+}
+
+.circle-2 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-pink) 0%, #ffb199 100%);
+  bottom: -15%;
+  right: -10%;
+  animation-delay: -5s;
+}
+
+.circle-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #7f00ff 0%, #e100ff 100%);
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-duration: 35s;
+  animation-delay: -10s;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate(80px, 50px) scale(1.1) rotate(180deg);
+  }
+  100% {
+    transform: translate(-50px, -80px) scale(0.95) rotate(360deg);
+  }
+}
+
+/* 메인 컨테이너 */
+.app-container {
+  width: 90%;
+  max-width: 980px;
+  min-height: 650px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-radius: 30px;
+  padding: 40px;
+  box-shadow: 0 25px 45px var(--shadow-color);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    margin: 20px 0;
+  }
+}
+
+/* 좌측 패널 (시계 및 현재 상태) */
+.clock-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  border-right: 1px solid var(--panel-border);
+  padding-right: 40px;
+}
+
+@media (max-width: 768px) {
+  .clock-panel {
+    border-right: none;
+    border-bottom: 1px solid var(--panel-border);
+    padding-right: 0;
+    padding-bottom: 40px;
+  }
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff 30%, var(--primary-glow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
+}
+
+/* 알림 권한 뱃지 */
+.noti-permission-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--panel-border);
+  padding: 8px 16px;
+  border-radius: 20px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.noti-permission-btn:hover {
+  background: var(--primary-glow);
+  color: #000;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+  transform: translateY(-2px);
+}
+
+.noti-permission-btn.allowed {
+  background: rgba(46, 213, 115, 0.15);
+  border-color: #2ed573;
+  color: #2ed573;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* 시계 디스플레이 구역 */
+.display-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  width: 100%;
+  margin: 20px 0;
+}
+
+/* 디지털 시계 */
+.digital-clock {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 68px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+  background: linear-gradient(to right, #ffffff, var(--primary-glow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 5px;
+}
+
+.date-display {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* 아날로그 시계 */
+.analog-clock {
+  width: 200px;
+  height: 200px;
+  border: 6px solid var(--panel-border);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5), 0 10px 20px rgba(0,0,0,0.3);
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 20px;
+}
+
+.analog-clock::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--primary-glow);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.hour-hand, .minute-hand, .second-hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 4px;
+}
+
+.hour-hand {
+  width: 6px;
+  height: 55px;
+  background: #ffffff;
+  z-index: 3;
+}
+
+.minute-hand {
+  width: 4px;
+  height: 75px;
+  background: var(--text-secondary);
+  z-index: 2;
+}
+
+.second-hand {
+  width: 2px;
+  height: 85px;
+  background: var(--accent-pink);
+  z-index: 1;
+  box-shadow: 0 0 5px var(--accent-pink);
+  transition: transform 0.05s cubic-bezier(0.8, 0.5, 0.2, 1.4);
+}
+
+/* 아날로그 시계 눈금들 */
+.analog-clock .marker {
+  position: absolute;
+  width: 2px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  left: 50%;
+  transform-origin: 0 94px;
+}
+
+.analog-clock .marker-12 { transform: translateX(-50%) rotate(0deg); height: 12px; background: var(--primary-glow); }
+.analog-clock .marker-3 { transform: translateX(-50%) rotate(90deg); height: 12px; background: rgba(255, 255, 255, 0.4); }
+.analog-clock .marker-6 { transform: translateX(-50%) rotate(180deg); height: 12px; background: rgba(255, 255, 255, 0.4); }
+.analog-clock .marker-9 { transform: translateX(-50%) rotate(270deg); height: 12px; background: rgba(255, 255, 255, 0.4); }
+
+/* 다음 알람 퀵 정보 */
+.next-alarm-info {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--panel-border);
+  padding: 12px 24px;
+  border-radius: 15px;
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.next-alarm-info span {
+  color: var(--primary-glow);
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+/* 우측 패널 (알람 제어 및 리스트) */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-height: 600px;
+}
+
+/* 알람 추가 섹션 */
+.add-alarm-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.add-alarm-box h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 시간 입력 휠 디자인 대체용 커스텀 입력 */
+.time-inputs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.time-input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.time-input-group span {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.time-input-group input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+  padding: 10px 0;
+  outline: none;
+  font-family: 'Share Tech Mono', monospace;
+  transition: border-color 0.3s ease;
+}
+
+.time-input-group input:focus {
+  border-color: var(--primary-glow);
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+}
+
+.time-separator {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-top: 15px;
+}
+
+/* 폼 컨트롤 모음 */
+.form-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.form-group input[type="text"], .form-group select {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--text-primary);
+  outline: none;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.form-group input[type="text"]:focus, .form-group select:focus {
+  border-color: var(--primary-glow);
+}
+
+/* 요일 선택 */
+.weekdays-picker {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.weekday-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--panel-border);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weekday-btn:hover {
+  border-color: var(--primary-glow);
+  color: var(--text-primary);
+}
+
+.weekday-btn.active {
+  background: var(--primary-glow);
+  color: #000000;
+  border-color: var(--primary-glow);
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+  font-weight: bold;
+}
+
+.add-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--secondary-glow) 0%, var(--primary-glow) 100%);
+  border: none;
+  color: #000;
+  font-weight: bold;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
+}
+
+.add-btn:active {
+  transform: translateY(0);
+}
+
+/* 알람 리스트 컨테이너 */
+.alarms-list-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* 스크롤바 커스텀 */
+.alarms-list-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.alarms-list-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.alarms-list-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.alarms-list-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.alarms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.no-alarms {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  padding: 30px 0;
+  border: 1px dashed var(--panel-border);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.01);
+}
+
+/* 알람 카드 */
+.alarm-item {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--panel-border);
+  border-radius: 15px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.alarm-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateX(2px);
+}
+
+.alarm-item.disabled {
+  opacity: 0.5;
+}
+
+.alarm-item-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.alarm-time-display {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.alarm-time {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.alarm-ampm {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.alarm-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.alarm-repeat {
+  font-size: 11px;
+  color: var(--primary-glow);
+  font-weight: 600;
+}
+
+.alarm-item-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 스위치 스타일 */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 24px;
+  border: 1px solid var(--panel-border);
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--primary-glow);
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+  background-color: #000;
+}
+
+/* 삭제 버튼 */
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-btn:hover {
+  color: var(--accent-pink);
+  transform: scale(1.15);
+}
+
+/* 풀스크린 알람 울림 오버레이 모달 */
+.alarm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(8, 7, 16, 0.95);
+  backdrop-filter: blur(20px);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.5s ease;
+}
+
+.alarm-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  animation: alarm-pulse 2s infinite alternate;
+}
+
+@keyframes alarm-pulse {
+  0% {
+    background: rgba(8, 7, 16, 0.95);
+    box-shadow: inset 0 0 50px rgba(255, 8, 68, 0.1);
+  }
+  100% {
+    background: rgba(18, 5, 10, 0.97);
+    box-shadow: inset 0 0 150px rgba(255, 8, 68, 0.35);
+  }
+}
+
+.alarm-modal {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 8, 68, 0.3);
+  border-radius: 30px;
+  padding: 50px;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: 0 0 50px rgba(255, 8, 68, 0.25);
+  animation: modal-shake 0.5s infinite alternate;
+}
+
+@keyframes modal-shake {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-5px) scale(1.02); }
+}
+
+.modal-icon {
+  font-size: 60px;
+  margin-bottom: 20px;
+  animation: bell-ring 0.6s infinite alternate ease-in-out;
+  display: inline-block;
+}
+
+@keyframes bell-ring {
+  0% { transform: rotate(-15deg); }
+  100% { transform: rotate(15deg); }
+}
+
+.modal-time {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 54px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 8, 68, 0.5);
+  margin-bottom: 10px;
+}
+
+.modal-label {
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 16px;
+  border-radius: 15px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-dismiss {
+  background: var(--accent-pink);
+  border: none;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(255, 8, 68, 0.4);
+}
+
+.btn-dismiss:hover {
+  background: #ff3366;
+  box-shadow: 0 6px 20px rgba(255, 8, 68, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-snooze {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--panel-border);
+  color: #fff;
+}
+
+.btn-snooze:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
